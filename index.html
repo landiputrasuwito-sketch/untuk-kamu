@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kamu, Tetap Semangat!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --accent: #38bdf8;
+      --accent-warm: #fbbf24;
+      --accent-soft: #bae6fd;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --paper: #fffdf9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1e3a5f, var(--bg-dark));
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    .hidden { display: none !important; }
+
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .petal { position: absolute; top: -20px; font-size: 14px; opacity: 0.45; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+    .screen {
+      position: relative; z-index: 1; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; text-align: center;
+    }
+    .pin-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 32px 24px; border-radius: 24px;
+      backdrop-filter: blur(10px); max-width: 340px; width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .dots { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--accent-soft); transition: 0.2s; }
+    .dot.active { background: var(--accent); border-color: var(--accent); transform: scale(1.2); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+    .key {
+      background: rgba(255,255,255,0.06); border: none; color: var(--text-main);
+      font-size: 18px; padding: 14px; border-radius: 50%; cursor: pointer;
+      aspect-ratio: 1/1; transition: 0.2s;
+    }
+    .key:hover { background: rgba(56, 189, 248, 0.25); }
+    .key.submit { background: var(--accent); color: #0f172a; font-weight: bold; }
+
+    .gift-btn { font-size: 90px; cursor: pointer; background: none; border: none; animation: bounce 2s infinite; margin: 20px 0; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+    .container { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 40px 20px 100px; }
+    section { margin: 80px 0; text-align: center; }
+    .tagline { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 10px; display: block; }
+    h2 { font-size: 2.2rem; margin-bottom: 12px; }
+    p.sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; }
+
+    .lantern-wrap {
+      margin: 25px auto; width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 2px solid rgba(251, 191, 36, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px; cursor: pointer; transition: 0.6s;
+    }
+    .lantern-wrap.lit {
+      background: radial-gradient(circle, rgba(251,191,36,0.35), rgba(251,191,36,0.05));
+      border-color: var(--accent-warm); box-shadow: 0 0 45px rgba(251, 191, 36, 0.5); transform: scale(1.08);
+    }
+    .btn-pill {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      color: white; padding: 10px 22px; border-radius: 99px; cursor: pointer;
+      font-size: 0.9rem; margin-bottom: 16px; transition: 0.2s;
+    }
+    .btn-pill:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+
+    .letter-card {
+      background: var(--paper); color: #1e293b; padding: 40px 32px;
+      border-radius: 20px; text-align: left; line-height: 1.85;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .letter-card h3 { font-size: 1.6rem; margin-bottom: 16px; color: #0369a1; }
+    .letter-card p { margin-bottom: 16px; font-size: 0.98rem; }
+
+    .bouquet { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 25px 0; }
+    .flower-btn {
+      width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.15);
+      background: var(--bg-card); font-size: 30px; cursor: pointer; transition: 0.3s;
+    }
+    .flower-btn:hover, .flower-btn.active {
+      transform: translateY(-8px) scale(1.1); border-color: var(--accent-warm);
+      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+    }
+    .quote-box {
+      background: var(--bg-card); border: 1px solid rgba(56,189,248,0.2);
+      padding: 24px; border-radius: 16px; min-height: 95px;
+      display: flex; align-items: center; justify-content: center;
+      font-style: italic; color: var(--accent-soft); line-height: 1.7;
+    }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .reveal-card {
+      background: var(--bg-card); border: 1px dashed rgba(56,189,248,0.4);
+      border-radius: 18px; padding: 28px 22px; min-height: 210px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.4s; line-height: 1.65;
+    }
+    .reveal-card.opened { background: linear-gradient(135deg, #1e3a5f, #0f172a); border-style: solid; border-color: var(--accent); }
+    .reveal-card .cover { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .reveal-card .content { display: none; text-align: left; }
+    .reveal-card.opened .cover { display: none; }
+    .reveal-card.opened .content { display: block; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .timeline {
+      border-left: 2px solid rgba(56, 189, 248, 0.3); margin-left: 16px;
+      padding-left: 24px; text-align: left; display: flex; flex-direction: column; gap: 24px;
+    }
+    .tl-item { background: var(--bg-card); padding: 22px; border-radius: 16px; position: relative; line-height: 1.7; }
+    .tl-item::before {
+      content: ''; width: 12px; height: 12px; background: var(--accent-warm);
+      border-radius: 50%; position: absolute; left: -31px; top: 26px;
+    }
+
+    /* Pemutar Musik MP3 */
+    .player-card {
+      background: var(--bg-card); padding: 28px 24px; border-radius: 24px;
+      max-width: 420px; margin: 0 auto; border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    .disc {
+      width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 16px;
+      background: radial-gradient(circle, #38bdf8 15%, #0f172a 18%, #1e293b 65%, #38bdf8 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; border: 3px solid rgba(56, 189, 248, 0.4);
+    }
+    .disc.spin { animation: spin 6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Tombol Musik Melayang di Pojok Kanan Bawah */
+    .float-music {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      background: rgba(30, 41, 59, 0.92); border: 1px solid var(--accent);
+      color: var(--text-main); padding: 10px 16px; border-radius: 99px;
+      cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+    }
+
+    .jar-btn {
+      background: var(--accent-warm); color: #0f172a; font-weight: 600;
+      border: none; padding: 12px 26px; border-radius: 99px; cursor: pointer;
+      margin-top: 15px; transition: 0.2s;
+    }
+    .jar-btn:hover { transform: scale(1.05); }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- FILE AUDIO MP3 -->
+  <audio id="bg-music" src="lagu.mp3" loop preload="auto"></audio>
+
+  <div id="particles"></div>
+
+  <!-- 1. LAYAR PIN PEMBUKA -->
+  <div id="screen-pin" class="screen">
+    <div class="pin-box">
+      <div style="font-size: 28px; margin-bottom: 8px;">✨</div>
+      <h3>Khusus Untuk Kamu</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Masukkan kode pembuka (Default: 123456)</p>
+      <div class="dots" id="pin-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="keypad">
+        <button class="key" onclick="pressPin('1')">1</button>
+        <button class="key" onclick="pressPin('2')">2</button>
+        <button class="key" onclick="pressPin('3')">3</button>
+        <button class="key" onclick="pressPin('4')">4</button>
+        <button class="key" onclick="pressPin('5')">5</button>
+        <button class="key" onclick="pressPin('6')">6</button>
+        <button class="key" onclick="pressPin('7')">7</button>
+        <button class="key" onclick="pressPin('8')">8</button>
+        <button class="key" onclick="pressPin('9')">9</button>
+        <button class="key" onclick="clearPin()">⌫</button>
+        <button class="key" onclick="pressPin('0')">0</button>
+        <button class="key submit" onclick="checkPin()">✓</button>
+      </div>
+      <p id="pin-error" style="color: #f87171; font-size: 12px; margin-top: 12px;"></p>
+    </div>
+  </div>
+
+  <!-- 2. LAYAR PAKET PENYEMANGAT -->
+  <div id="screen-gift" class="screen hidden">
+    <p class="serif" style="font-size: 1.3rem;">Ada paket penyemangat kecil untukmu, ketuk untuk membuka 📦</p>
+    <button class="gift-btn" onclick="openGift()">📦</button>
+    <p id="gift-status" style="color: var(--accent-soft); font-size: 14px;"></p>
+  </div>
+
+  <!-- 3. DASHBOARD UTAMA -->
+  <div id="main-content" class="container hidden">
+
+    <!-- Tombol Musik Melayang -->
+    <button class="float-music" id="float-btn" onclick="toggleMusic()">⏸️ Jeda Lagu</button>
+
+    <section style="margin-top: 20px;">
+      <span class="tagline">✦ A LITTLE REMINDER FOR YOU ✦</span>
+      <h1 style="font-size: 2.8rem; line-height: 1.15;">Keep Going,<br><span style="color: var(--accent);">Untukmu</span></h1>
+      <p class="sub" style="margin-top: 10px;">KAMU SUDAH MELAKUKAN YANG TERBAIK HARI INI</p>
+
+      <button class="btn-pill" id="light-btn" onclick="lightUp()">Ketuk lentera untuk isi ulang energi ✨</button>
+      <div class="lantern-wrap" id="lantern" onclick="lightUp()">🏮</div>
+      <p id="energy-msg" style="color: var(--accent-warm); font-weight: 600; margin-top: 12px;">
+        Tarik napas pelan... semuanya akan baik-baik saja.
+      </p>
+    </section>
+
+    <section>
+      <span class="tagline">— A NOTE FOR YOU —</span>
+      <div class="letter-card">
+        <p style="font-size: 12px; color: #64748b; letter-spacing: 1px;">UNTUK KAMU YANG SEDANG BERJUANG</p>
+        <h3>Lembaran Baru Hari Ini</h3>
+        <p>Pagi selalu datang membawa lembaran kosong yang belum tersentuh jejak siapa pun, termasuk ketakutanmu kemarin. Jangan terburu-buru membebani bahumu dengan seluruh rencana seminggu penuh; cukup genggam cahaya hari ini, hirup udara dalam-dalam, dan mulailah dari langkah paling dekat yang ada di depan mata.</p>
+        <p>Tarik napas sejenak dan lepaskan ketegangan yang diam-diam mengunci bahumu sejak tadi. Kau tidak harus menjadi mesin yang tak pernah goyah untuk dianggap berhasil; menjadi manusia yang tetap jernih di bawah tekanan sudah merupakan bentuk penguasaan diri yang luar biasa.</p>
+        <p style="text-align: right; font-style: italic; margin-top: 24px;">Selalu mendukungmu 🌤️</p>
+      </div>
+    </section>
+
+    <section>
+      <span class="tagline">— WORDS OF STRENGTH —</span>
+      <h2>Bunga Penyemangat</h2>
+      <p class="sub">Sentuh setiap bunga kalau kamu butuh kata-kata penguat hari ini</p>
+      <div class="bouquet">
+        <button class="flower-btn" onclick="showFlower(this, 'Sering kali bagian paling berat dari sebuah perjalanan bukanlah mendaki puncaknya, melainkan melangkah keluar dari pintu keraguan sendiri. Biarkan kakimu bergerak pelan meski suasana hati belum sepenuhnya siap, sebab semangat sering kali lahir di tengah jalan, bukan sebelum kita memulai.')">🌻</button>
+        <button class="flower-btn" onclick="showFlower(this, 'Dunia di luar sana akan selalu riuh dengan kabar, tuntutan, dan perbandingan yang tak ada habisnya. Tarik kembali jangkar perhatianmu ke ruang yang sedang kau pijak sekarang, karena ketenangan bekerja hanya tumbuh ketika kau berani menutup pintu bagi hal-hal yang tak perlu kau kendalikan.')">🌷</button>
+        <button class="flower-btn" onclick="showFlower(this, 'Gunung yang tampak mustahil didaki dari kejauhan sejatinya hanyalah rangkaian batu kecil yang ditapaki satu demi satu. Jangan biarkan besarnya tanggung jawab hari ini melumpuhkan keberanianmu; selesaikan satu bagian dengan sepenuh hati, lalu biarkan momentum membawamu ke bagian berikutnya.')">🌿</button>
+        <button class="flower-btn" onclick="showFlower(this, 'Pemahaman yang dalam tidak pernah lahir dari membaca dengan tergesa, melainkan dari kesabaran membiarkan gagasan mengendap di kepala. Jika hari ini pikiranmu terasa lambat, hargai prosesnya, sebab benih yang ditanam dengan tenang akan menumbuhkan akar yang jauh lebih kuat daripada yang dipaksa tumbuh seketika.')">🌼</button>
+        <button class="flower-btn" onclick="showFlower(this, 'Ada musim di mana segala jerih payah tampak hilang ditelan tanah tanpa tanda-tanda kehidupan di permukaan. Namun seperti hujan yang meresap ke dalam bumi sebelum menghijaukan padang, setiap usaha jujurmu hari ini sedang bekerja dalam diam menyiapkan musim panenmu sendiri.')">🌸</button>
+      </div>
+      <div class="quote-box" id="flower-quote">"Pilih salah satu bunga di atas..."</div>
+    </section>
+
+    <section>
+      <span class="tagline">— OPEN WHEN YOU NEED IT —</span>
+      <h2>Kartu Kejutan Untukmu</h2>
+      <p class="sub">Ketuk setiap kartu di bawah ini saat kamu butuh pengingat di tengah hari</p>
+      <div class="cards-grid">
+        <div class="reveal-card" onclick="this.classList.toggle('opened')">
+          <div class="cover"><span style="font-size: 32px;">⏳</span><small>Ketuk saat terasa lambat</small></div>
+          <div class="content">
+            <h4 style="color: var(--accent); margin-bottom: 8px;">Menikmati Proses</h4>
+            <p style="font-size: 0.9rem;">Kita sering ingin segera tiba di garis akhir hingga lupa bahwa ketangguhan justru ditempa di sepanjang lintasan yang berliku. Jangan memusuhi waktu yang berjalan pelan, karena beberapa hal terbaik dalam hidup memang membutuhkan suhu dan durasi yang tepat agar matang sempurna.</p>
+          </div>
+        </div>
+        <div class="reveal-card" onclick="this.classList.toggle('opened')">
+          <div class="cover"><span style="font-size: 32px;">⛈️</span><small>Ketuk saat mulai ragu</small></div>
+          <div class="content">
+            <h4 style="color: var(--accent-warm); margin-bottom: 8px;">Bukti Ketangguhanmu</h4>
+            <p style="font-size: 0.9rem;">Suara-suara yang berbisik bahwa kau tidak cukup mampu hanyalah gema dari rasa takut menghadapi sesuatu yang baru. Ingatlah berapa banyak badai kecil yang diam-diam sudah pernah kau lewati hingga bisa berdiri di titik ini; jejakmu sendiri adalah bukti paling nyata bahwa kau sanggup bertahan.</p>
+          </div>
+        </div>
+        <div class="reveal-card" onclick="this.classList.toggle('opened')">
+          <div class="cover"><span style="font-size: 32px;">⛵</span><small>Ketuk saat butuh keberanian</small></div>
+          <div class="content">
+            <h4 style="color: var(--accent); margin-bottom: 8px;">Mengarungi Gelombang</h4>
+            <p style="font-size: 0.9rem;">Kapal memang paling aman saat tertambat di dermaga, tetapi bukan untuk berdiam diri ia diciptakan. Izinkan dirimu berlayar menjauh dari tepian yang terlalu nyaman hari ini, sebab cakrawala baru hanya terbuka bagi mereka yang berani mengarungi gelombang.</p>
+          </div>
+        </div>
+        <div class="reveal-card" onclick="this.classList.toggle('opened')">
+          <div class="cover"><span style="font-size: 32px;">🩹</span><small>Ketuk saat tersandung</small></div>
+          <div class="content">
+            <h4 style="color: var(--accent-warm); margin-bottom: 8px;">Bangkit Kembali</h4>
+            <p style="font-size: 0.9rem;">Tersandung di pertengahan langkah bukanlah aib yang menghapus seluruh perjalananmu sejak pagi. Basuh rasa sesalnya, ambil pelajaran yang tertinggal di atas batu itu, lalu tegakkan kembali punggungmu untuk melanjutkan perjalanan dengan langkah yang lebih waspada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="tagline">— LOOK HOW FAR YOU'VE COME —</span>
+      <h2>Hal Hebat Tentangmu</h2>
+      <p class="sub">Pengingat kecil tentang seberapa jauh kamu sudah berjuang</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <h4 style="color: var(--accent-warm);">💪 Nyanyian Ketahanan</h4>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px;">Ketika otot mulai terasa berat dan napas memburu meminta berhenti, di sanalah batas lamamu sedang bernegosiasi dengan kekuatan yang baru. Dengarkan irama detak jantungmu sebagai nyanyian ketahanan, dan buktikan pada dirimu sendiri bahwa tekadmu jauh lebih kokoh daripada rasa lelah sementara.</p>
+        </div>
+        <div class="tl-item">
+          <h4 style="color: var(--accent-warm);">🌿 Kelembutan yang Jernih</h4>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px;">Setiap manusia membawa badai dan ceritanya masing-masing di balik wajah yang tampak tenang. Hadapi orang-orang di sekitarmu hari ini dengan kelembutan tanpa mengorbankan batas dirimu sendiri, karena kebaikan yang jernih selalu menemukan jalan pulang ke hati yang memancarkannya.</p>
+        </div>
+        <div class="tl-item">
+          <h4 style="color: var(--accent-warm);">🌱 Kesetiaan pada Proses</h4>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px;">Keajaiban hidup jarang lahir dari satu lompatan besar yang spektakuler, melainkan dari kesetiaan merawat kebiasaan kecil di hari-hari yang tampak biasa. Apa yang kau kerjakan dengan tekun hari ini—sekalipun tak ada yang melihat—sedang membentuk siapa dirimu beberapa bulan dari sekarang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMUTAR MUSIK MP3 -->
+    <section>
+      <span class="tagline">— COMFORT SONG —</span>
+      <h2>Lagu Pengiring Semangat</h2>
+      <p class="sub">Musik penyemangat khusus untuk menemanimu hari ini</p>
+      <div class="player-card">
+        <div class="disc spin" id="music-disc">🎵</div>
+        <h4 style="margin-bottom: 6px;">Lagu Spesial Untukmu</h4>
+        <p id="music-status" style="font-size: 13px; color: var(--accent-soft); margin-bottom: 16px;">Sedang diputar...</p>
+        <button class="btn-pill" id="card-music-btn" onclick="toggleMusic()" style="margin-bottom: 0;">⏸️ Jeda Lagu</button>
+      </div>
+    </section>
+
+    <section>
+      <span class="tagline">— DAILY BOOST —</span>
+      <h2>Toples Penyemangat</h2>
+      <p class="sub">Kocok toples untuk mengambil satu pesan acak</p>
+      <div id="jar-icon" style="font-size: 70px; transition: 0.2s;">🫙</div>
+      <button class="jar-btn" onclick="shakeJar()">Ambil Catatan ✨</button>
+      <div class="quote-box" id="jar-note" style="margin-top: 20px;">
+        "Klik tombol di atas untuk mengambil kertas catatan..."
+      </div>
+    </section>
+
+    <section style="margin-bottom: 20px;">
+      <span class="tagline">— YOU GOT THIS —</span>
+      <h2>Jangan lupa jaga kesehatan ya.</h2>
+      <p class="sub" style="max-width: 520px; margin: 16px auto;">
+        Semoga hal-hal baik selalu datang menghampirimu hari ini dan seterusnya. Semangat terus!
+      </p>
+    </section>
+
+  </div>
+
+  <script>
+    const KODE_PIN = "123456";
+
+    const CATATAN_TOPLES = [
+      "Setiap bunga memiliki musim mekarnya masing-masing, dan matahari tidak pernah tergesa menggantikan bulan sebelum waktunya tiba. Berhentilah mengukur panjang langkahmu dengan penggaris milik orang lain, lalu kembalilah merawat tamanmu sendiri dengan penuh syukur dan kesungguhan.",
+      "Jika cahaya harimu mulai meredup dan tenagamu tak lagi seutuh pagi tadi, perlambat ritmemu tanpa perlu menyalahkan keadaan. Menyelesaikan hari dengan tenang dan penuh kesadaran jauh lebih berharga daripada memaksakan diri hingga kehilangan arah.",
+      "Ketika malam akhirnya turun dan segala riuh perlahan mereda, berterima kasihlah pada dirimu sendiri karena telah bertahan dan berjuang sejauh ini. Apa pun yang belum selesai hari ini biarlah beristirahat bersama matahari terbenam, sebab esok pagi kau akan bangun dengan jiwa yang lebih utuh untuk melanjutkannya.",
+      "Pagi selalu datang membawa lembaran kosong yang belum tersentuh jejak siapa pun, termasuk ketakutanmu kemarin. Cukup genggam cahaya hari ini, hirup udara dalam-dalam, dan mulailah dari langkah paling dekat yang ada di depan mata."
+    ];
+
+    const particles = document.getElementById('particles');
+    const icons = ['✨', '⭐', '🌤️', '💫'];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      el.innerText = icons[i % icons.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (7 + Math.random() * 8) + 's';
+      el.style.animationDelay = Math.random() * 5 + 's';
+      particles.appendChild(el);
+    }
+
+    let currentPin = "";
+    const dots = document.querySelectorAll('.dot');
+    function pressPin(num) {
+      if (currentPin.length < 6) {
+        currentPin += num;
+        updateDots();
+        if (currentPin.length === 6) checkPin();
+      }
+    }
+    function clearPin() {
+      currentPin = currentPin.slice(0, -1);
+      updateDots();
+      document.getElementById('pin-error').innerText = "";
+    }
+    function updateDots() {
+      dots.forEach((d, i) => d.classList.toggle('active', i < currentPin.length));
+    }
+    function checkPin() {
+      if (currentPin === KODE_PIN) {
+        document.getElementById('screen-pin').classList.add('hidden');
+        document.getElementById('screen-gift').classList.remove('hidden');
+      } else {
+        document.getElementById('pin-error').innerText = "Kode salah, coba lagi ya!";
+        currentPin = "";
+        updateDots();
+      }
+    }
+
+    const audio = document.getElementById('bg-music');
+
+    function openGift() {
+      document.getElementById('gift-status').innerText = "✨ Membuka paket penyemangat... ✨";
+      audio.play().catch(() => {});
+      setTimeout(() => {
+        document.getElementById('screen-gift').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+      }, 1000);
+    }
+
+    function toggleMusic() {
+      const disc = document.getElementById('music-disc');
+      const status = document.getElementById('music-status');
+      const floatBtn = document.getElementById('float-btn');
+      const cardBtn = document.getElementById('card-music-btn');
+
+      if (audio.paused) {
+        audio.play();
+        disc.classList.add('spin');
+        status.innerText = "Sedang diputar...";
+        floatBtn.innerText = "⏸️ Jeda Lagu";
+        cardBtn.innerText = "⏸️ Jeda Lagu";
+      } else {
+        audio.pause();
+        disc.classList.remove('spin');
+        status.innerText = "Lagu dijeda";
+        floatBtn.innerText = "▶️ Putar Lagu";
+        cardBtn.innerText = "▶️ Putar Lagu";
+      }
+    }
+
+    function lightUp() {
+      document.getElementById('lantern').classList.add('lit');
+      document.getElementById('light-btn').innerText = "Energi terisi penuh! ⚡✨";
+      document.getElementById('energy-msg').innerText = "Semoga hari ini berjalan lebih ringan untukmu!";
+    }
+
+    function showFlower(btn, text) {
+      document.querySelectorAll('.flower-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('flower-quote').innerText = `"${text}"`;
+    }
+
+    let noteIdx = 0;
+    function shakeJar() {
+      const jar = document.getElementById('jar-icon');
+      jar.classList.remove('shake');
+      void jar.offsetWidth;
+      jar.classList.add('shake');
+      document.getElementById('jar-note').innerText = `"${CATATAN_TOPLES[noteIdx]}"`;
+      noteIdx = (noteIdx + 1) % CATATAN_TOPLES.length;
+    }
+  </script>
+</body>
+</html>
